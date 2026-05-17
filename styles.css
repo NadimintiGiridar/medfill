@@ -1,0 +1,286 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: rgba(240, 255, 255, 0.25);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  background-image: linear-gradient(135deg, #e8fafd, #d2f2f9);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 140px;
+  height: 140px;
+  background-image: url('pharmamind-logo.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 1;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #ffffffee;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 128, 128, 0.15);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+.dashboard-title {
+  font-size: 2.2em;
+  font-weight: 700;
+  background: linear-gradient(to right, #20b2aa, #007f7f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #f0ffff;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+
+input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #a0d8ef;
+  border-radius: 8px;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: #20b2aa;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #199a96;
+}
+
+.msg {
+  margin: 10px 0;
+  color: #00796b;
+  font-weight: bold;
+}
+
+.med-list {
+  text-align: left;
+  margin-top: 20px;
+  list-style: none;
+  padding: 0;
+}
+
+.med-list li {
+  background: #e0f7fa;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.logout {
+  background-color: #ff6f61;
+}
+
+.logout:hover {
+  background-color: #e05144;
+}
+
+.dark-mode {
+  background: #242424;
+  color: #f5f5f5;
+}
+
+.dark-mode::before {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.dark-mode .container {
+  background: #1e1e1e;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .card {
+  background: #2a2a2a;
+}
+
+.dark-mode input {
+  background: #333;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+.dark-mode button {
+  background-color: #444;
+  color: #fff;
+}
+
+.dark-mode button:hover {
+  background-color: #666;
+}
+
+.dark-mode .logout {
+  background-color: #b52d3a;
+}
+
+.dark-mode .logout:hover {
+  background-color: #92232c;
+}
+
+.dark-mode .med-list li {
+  background: #333;
+}
+
+#darkToggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  font-size: 18px;
+  background-color: #20b2aa;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s;
+}
+
+#darkToggle:hover {
+  background-color: #199a96;
+}
+
+.dark-mode #darkToggle {
+  background-color: #444;
+}
+
+.dark-mode #darkToggle:hover {
+  background-color: #666;
+}
+
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  padding: 20px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-x: hidden;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(60px) saturate(180%) brightness(125%);
+  -webkit-backdrop-filter: blur(60px) saturate(180%) brightness(125%);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 2px 0 25px rgba(0, 0, 0, 0.12);
+  background-image: linear-gradient(135deg, rgba(235, 255, 255, 0.25), rgba(200, 240, 250, 0.25));
+}
+
+.sidebar nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar nav ul li {
+  padding: 10px 20px;
+}
+
+.sidebar nav ul li button {
+  width: 100%;
+  background: transparent;
+  color: #004d4d;
+  font-size: 16px;
+  text-align: left;
+  border: none;
+  outline: none;
+  background-color: rgba(255,255,255,0.25);
+  border-radius: 10px;
+  padding: 10px 12px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.sidebar nav ul li button:hover {
+  background-color: rgba(255,255,255,0.4);
+  color: #006666;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.sidebar.collapsed button span {
+  display: none;
+}
+
+.main-content {
+  margin-left: 220px;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed ~ .main-content {
+  margin-left: 60px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.auth-only {
+  display: block;
+}
+
+.logged-in .auth-only {
+  display: none !important;
+}
+
+.logged-in body::before {
+  display: none;
+}
+
+.logo-img {
+  width: 140px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  padding-bottom: 10px;
+}

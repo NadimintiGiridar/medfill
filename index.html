@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PharmaMind - Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-calendar@2.3.0/build/vanilla-calendar.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-calendar@2.3.0/build/vanilla-calendar.min.js"></script>
+  <style>
+    #settingsForm, #reminderForm, #profileCard, #profileForm {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    #settingsForm label, #reminderForm label, #profileForm label {
+      font-weight: bold;
+      display: inline-block;
+      margin: 10px 0 5px;
+    }
+
+    #settingsForm input[type="time"],
+    #settingsForm select,
+    #reminderForm input[type="text"],
+    #reminderForm input[type="time"],
+    #profileForm input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    #settingsForm input[type="checkbox"] {
+      margin-left: 10px;
+      transform: scale(1.2);
+      vertical-align: middle;
+    }
+
+    #settingsForm button, #reminderForm button, #profileForm button {
+      background-color: #00b8a9;
+      color: white;
+      font-weight: bold;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #settingsForm button:hover, #reminderForm button:hover, #profileForm button:hover {
+      background-color: #009688;
+    }
+  </style>
+</head>
+<body>
+  <button id="darkToggle" onclick="toggleDarkMode()">🌙</button>
+
+  <div id="auth-section" class="container auth-only">
+    <h1 class="auth-only">💊 PharmaMind</h1>
+    <p id="msg" class="msg"></p>
+
+    <div class="card">
+      <h2>Signup</h2>
+      <input id="signupUsername" type="text" placeholder="Username" />
+      <input id="signupPassword" type="password" placeholder="Password" />
+      <button onclick="signup()">Signup</button>
+
+      <h2>Login</h2>
+      <input id="loginUsername" type="text" placeholder="Username" />
+      <input id="loginPassword" type="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <div class="sidebar" style="display: none;">
+    <div class="logo" id="logoMark">
+      <img src="pharmamind-logo.png" alt="PharmaMind Logo" class="logo-img" />
+    </div>
+    <nav>
+      <ul>
+        <li><button onclick="showSection('home')">🏠 Home</button></li>
+        <li><button onclick="showSection('profile')">👤 Profile</button></li>
+        <li><button onclick="showSection('reminders')">💊 Reminders</button></li>
+        <li><button onclick="showSection('settings')">⚙️ Settings</button></li>
+        <li><button class="logout" onclick="logout()">🚪 Logout</button></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="main-content" style="display: none;">
+    <h1 class="dashboard-title">PharmaMind Dashboard</h1>
+    <p id="msg" class="msg"></p>
+
+    <div id="home" class="section">
+      <h2>Welcome to PharmaMind!</h2>
+      <p>Your personalized medicine reminder assistant.</p>
+    </div>
+
+    <div id="profile" class="section" style="display: none;">
+      <h2>Your Profile</h2>
+      <div id="profileCard">
+        <p><strong>Username:</strong> <span id="profileUsername">Loading...</span></p>
+        <p><strong>Account Created:</strong> <span id="profileCreated">--</span></p>
+        <p><strong>Total Medicines Added:</strong> <span id="profileMedCount">--</span></p>
+      </div>
+      <form id="profileForm">
+        <label for="editUsername">Edit Username:</label>
+        <input type="text" id="editUsername" placeholder="New Username" />
+        <button type="button" onclick="updateProfile()">Update Profile</button>
+      </form>
+    </div>
+
+    <div id="reminders" class="section" style="display: none;">
+      <h2>Manage Your Medicines</h2>
+      <form id="reminderForm">
+        <label for="medName">Medicine Name:</label>
+        <input id="medName" type="text" placeholder="Medicine Name" />
+
+        <label for="medTime">Medicine Time:</label>
+        <input id="medTime" type="time" />
+
+        <button type="button" onclick="addMedicine()">Add Medicine</button>
+      </form>
+      <ul id="medList" class="med-list"></ul>
+      <div id="calendar" class="mt-6"></div>
+    </div>
+
+    <div id="settings" class="section" style="display: none;">
+      <h2>Settings</h2>
+      <form id="settingsForm">
+        <label for="soundToggle">Enable Sound Notifications:
+          <input type="checkbox" id="soundToggle" />
+        </label>
+
+        <label for="reminderFreq">Reminder Frequency:</label>
+        <select id="reminderFreq">
+          <option value="once">Once</option>
+          <option value="daily">Daily</option>
+          <option value="weekly">Weekly</option>
+        </select>
+
+        <label for="notifTime">Default Notification Time:</label>
+        <input type="time" id="notifTime" />
+
+        <button type="button" onclick="saveSettings()">Save Settings</button>
+      </form>
+      <p id="settingsMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
